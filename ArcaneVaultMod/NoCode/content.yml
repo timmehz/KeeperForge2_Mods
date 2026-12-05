@@ -1,0 +1,17 @@
+# The Arcane Vault with no code: a copy of the Library with a name, description and price of its own. Put this file in a
+# mod folder of its own (KeeperForge2\mods\<any name>\content.yml). See docs/api/mods.md, "Rooms and creatures with no code".
+# With no code it cannot give mana: that needs the DLL mod (ArcaneVault.cpp).
+room.Arcane Vault.copy: Library
+room.Arcane Vault.name: Arcane Vault
+room.Arcane Vault.description: Magic seeps from the walls of the Arcane Vault. Creatures study here as in a Library.
+room.Arcane Vault.cost: 1200
+# Its own look: the meshes ArcaneVault0 .. ArcaneVault9 (its third art resource). Copy the sample's data folder next to
+# this file, as for the DLL mod.
+room.Arcane Vault.resource.2: ArcaneVault
+# Its picture on the Rooms tab (data\EngineTextures\ArcaneVault_Icon.png).
+room.Arcane Vault.resource.0: ArcaneVault_Icon
+# Candlesticks (object 111) along its walls instead of the Library's bookcases (64).
+room.Arcane Vault.set.0x39A: 6F
+
+# More lines could change it, for example (remove the # to use one):
+# room.Arcane Vault.terrain.set.0x196: 05 00          bytes of its terrain record (docs/game/room-types.md)

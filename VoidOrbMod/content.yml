@@ -1,0 +1,66 @@
+# The Void Orb: a spell of its own, with its own art and no code. The lines are explained in KeeperForge2's docs/api/mods.md.
+# From the smallest part up: particles (elements), what makes them (effects), what flies (shots), the spell, who casts it.
+
+# ---- Particles
+# What the orb leaves behind: 16 pictures, played once.
+element.Void Wisp.copy: Fire Ball Trail Element 0
+element.Void Wisp.sprite: VoidOrb_Wisp 1 16 once
+element.Void Wisp.size: 0.55
+element.Void Wisp.lifetime: 16
+# Sparks falling from it. The copied one is tinted yellow; FF FF FF is its picture's own colors.
+element.Void Spark.copy: Guided Arrow trail element
+element.Void Spark.sprite: VoidOrb_Spark 1
+element.Void Spark.size: 0.16
+element.Void Spark.set.0xAE: FF FF FF
+# The burst, and the circle of signs it leaves on the floor for a moment.
+element.Void Burst.copy: Fire Ball Trail Element 0
+element.Void Burst.sprite: VoidOrb_Burst 1 16 once
+element.Void Burst.size: 2.2
+element.Void Burst.lifetime: 16
+element.Void Ring.copy: Firering Element 0
+element.Void Ring.look: VoidOrb_Ring
+
+# ---- Effects
+effect.Void Trail.copy: Fireball Shot Effect
+effect.Void Trail.elements: Void Wisp, Void Spark
+effect.Void Trail.light: 300 90 420 3
+effect.Void Trail.effect-end: none
+effect.Void Trail.set.0xC4: 00 00
+effect.Void Floor Ring.copy: Firering
+effect.Void Floor Ring.elements: Void Ring
+effect.Void Floor Ring.amount: 1
+effect.Void Collapse.copy: Firering
+effect.Void Collapse.elements: Void Burst
+effect.Void Collapse.amount: 1
+effect.Void Collapse.light: 330 120 480 4
+effect.Void Collapse.effect-next: Void Floor Ring
+effect.Void Shards.copy: Explosion
+effect.Void Shards.elements: Void Spark
+effect.Void Shards.lifetime: 4
+effect.Void Shards.effect-next: none
+effect.Void Shards.effect-end: none
+effect.Void Shards.light: 330 120 480 3
+
+# ---- Shots
+# Where the orb hits, everyone near is hurt too.
+shot.Void Collapse.copy: Fire Bomb Explosion
+shot.Void Collapse.damage: 90
+shot.Void Collapse.effect-start: Void Collapse
+# The orb follows its target, as the Dark Elf's Guided Bolt does, but slowly.
+shot.Void Orb.copy: Guided Bolt
+shot.Void Orb.sprite: VoidOrb_Orb 0.6 16
+shot.Void Orb.damage: 150
+shot.Void Orb.speed: 0.45
+shot.Void Orb.lifetime: 110
+shot.Void Orb.effect-flying: Void Trail
+shot.Void Orb.effect-hit-thing: Void Shards
+shot.Void Orb.shot-hit-thing: Void Collapse
+shot.Void Orb.shot-hit-wall: Void Collapse
+
+# ---- The spell, with its picture while possessing a creature
+spell.Void Orb.copy: Dark Elf Guided Bolt
+spell.Void Orb.look: VoidOrb_Icon
+spell.Void Orb.shot: Void Orb
+
+# ---- Who casts it, and from which level
+creature.Warlock.spells: Void Orb at 1

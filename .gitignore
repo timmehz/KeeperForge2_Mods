@@ -1,0 +1,11 @@
+# Build and editor output
+out/
+build/
+.vs/
+CMakeUserPresets.json
+*.user
+*.suo
+__pycache__/
+# OS clutter
+Thumbs.db
+desktop.ini
